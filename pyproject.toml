@@ -1,6 +1,6 @@
 [build-system]
-requires = ["hatchling>=1.27"]
-build-backend = "hatchling.build"
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "plainfold-calendars-mcp"
@@ -33,11 +33,8 @@ Issues = "https://github.com/plainfoldhq/plainfold-calendars-mcp/issues"
 [project.scripts]
 plainfold-calendars-mcp = "plainfold_calendars_mcp.server:main"
 
-[tool.hatch.build.targets.wheel]
-packages = ["src/plainfold_calendars_mcp"]
-
-[tool.hatch.build.targets.sdist]
-include = ["src", "tests", "README.md", "LICENSE", "server.json", "requirements-test.txt"]
+[tool.setuptools.packages.find]
+where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
