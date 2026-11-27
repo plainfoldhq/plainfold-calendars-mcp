@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "plainfold-calendars-mcp"
+version = "0.1.0"
+description = "MCP server: US/NYSE/Fed business days, 9 stock exchange calendars and FX T+2 spot dates for AI assistants. Offline, MIT."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Plainfold", email = "plainfoldhq@proton.me" }]
+keywords = ["mcp", "model context protocol", "business days", "market holidays", "trading calendar", "fx spot date", "nyse", "claude"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Developers",
+  "Topic :: Office/Business :: Financial",
+]
+dependencies = [
+  "mcp>=2.3.0,<3",
+  "usbizdays==1.0.1",
+  "exchange-trading-days==0.1.1",
+  "fx-spot-dates==0.1.1",
+]
+
+[project.urls]
+Homepage = "https://github.com/plainfoldhq/plainfold-calendars-mcp"
+Source = "https://github.com/plainfoldhq/plainfold-calendars-mcp"
+Issues = "https://github.com/plainfoldhq/plainfold-calendars-mcp/issues"
+
+[project.scripts]
+plainfold-calendars-mcp = "plainfold_calendars_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/plainfold_calendars_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE", "server.json", "requirements-test.txt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

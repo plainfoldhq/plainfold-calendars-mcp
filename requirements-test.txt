@@ -1,0 +1,7 @@
+pytest==9.2.0
+# Independent reference implementations (these need Python >= 3.11; on 3.10 the independent tests skip)
+holidays==0.109 ; python_version >= "3.11"
+numpy==2.4.6 ; python_version >= "3.11"
+pandas==3.1.1 ; python_version >= "3.11"
+exchange_calendars==4.13.3 ; python_version >= "3.11"
+QuantLib==1.44 ; python_version >= "3.11"
